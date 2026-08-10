@@ -1,7 +1,7 @@
 import Navbar from "@/components/navbar/Navbar";
 import Hero from "@/components/hero/Hero";
 import Products from "@/components/products/Products";
-import Testimonials from "@/components/testimonials/Testimonials";
+import WhyChoose from "@/components/whychoose/WhyChoose";
 import CTA from "@/components/cta/CTA";
 import Footer from "@/components/footer/Footer";
 
@@ -11,7 +11,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Products />
-      <Testimonials />
+      <WhyChoose />
       <CTA />
       <Footer />
     </main>

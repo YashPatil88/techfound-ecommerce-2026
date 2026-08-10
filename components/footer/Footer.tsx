@@ -7,7 +7,6 @@ const navLinks = [
   { label: "Products", href: "/products" },
   { label: "Features", href: "/features" },
   { label: "Workspace", href: "/workspace" },
-  { label: "Reviews", href: "/reviews" },
 ];
 
 const companyLinks = [
@@ -31,7 +30,7 @@ export default function Footer() {
               TECHSTORE
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-neutral-400">
-              A real tech store for desks, displays, audio, and connectivity — built for work that doesn’t quit.
+              A premium e-commerce storefront demo showcasing desks, displays, audio, and connectivity for modern workspaces.
             </p>
           </motion.div>
 

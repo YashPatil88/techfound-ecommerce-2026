@@ -11,9 +11,11 @@ Designed with a modern 2026 UI/UX perspective focused on:
 
 ---
 
-## Live Demo
+## Note
 
-https://techfound-ecommerce-2026.vercel.app/
+This is a frontend-only demo built as a project/portfolio showcase. It is not a
+real store: it ships no products, processes no payments, and the customer
+reviews and stats shown are illustrative samples, not real data.
 
 ---
 
@@ -27,7 +29,7 @@ https://techfound-ecommerce-2026.vercel.app/
 - Interactive cart functionality
 - Product showcase experience
 - Modern workspace/product sections
-- Testimonials & reviews pages
+- Why Choose TechStore section
 - Smooth Framer Motion animations
 - Next.js App Router architecture
 - Dark premium visual system
