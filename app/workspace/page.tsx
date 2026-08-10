@@ -1,14 +1,14 @@
 import Navbar from "@/components/navbar/Navbar";
 import Footer from "@/components/footer/Footer";
-
+import Link from "next/link";
 import {
-  Sparkles,
   Monitor,
   Layers3,
   ShieldCheck,
   Globe,
   Cpu,
-  ArrowUpRight,
+  Package,
+  ArrowRight,
   Check,
 } from "lucide-react";
 
@@ -17,371 +17,159 @@ const workspaceFeatures = [
     icon: Monitor,
     title: "Immersive Dashboard",
     description:
-      "Minimal futuristic workspace interfaces crafted for focus and productivity.",
+      "Minimal workspace interfaces crafted for focus and productivity.",
   },
-
   {
     icon: Layers3,
     title: "Unified Ecosystem",
     description:
-      "Manage products, workflows, systems, and collaboration from one intelligent platform.",
+      "Manage products, workflows, systems, and collaboration from one platform.",
   },
-
   {
     icon: Cpu,
     title: "AI Workspace Engine",
     description:
-      "Smart automation systems designed for creators, startups, and modern digital teams.",
+      "Smart automation systems designed for creators, startups, and digital teams.",
   },
-
   {
     icon: Globe,
     title: "Cloud Synchronization",
     description:
-      "Instant cross-device connectivity with real-time intelligent synchronization.",
+      "Instant cross-device connectivity with real-time synchronization.",
   },
-
   {
     icon: ShieldCheck,
     title: "Enterprise Security",
     description:
-      "Advanced encrypted infrastructure engineered for scalable digital operations.",
+      "Encrypted infrastructure engineered for scalable digital operations.",
   },
-
   {
-    icon: Sparkles,
+    icon: Package,
     title: "Future Ready Design",
     description:
-      "Modern glassmorphism ecosystem with cinematic interactions and premium experiences.",
+      "Clean hardware and software that stays out of the way of real work.",
   },
 ];
 
 export default function WorkspacePage() {
   return (
-    <main className="bg-[#050816] text-white overflow-hidden relative min-h-screen isolate">
-
-      {/* BACKGROUND */}
-      <div className="fixed inset-0 -z-10 overflow-hidden bg-[#050816]">
-
-        {/* MAIN GRADIENT */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.15),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(168,85,247,0.12),transparent_35%)]" />
-
-        {/* BLUE GLOW */}
-        <div className="absolute top-[-10%] left-[-10%] w-[700px] h-[700px] bg-blue-500/20 blur-[180px] rounded-full" />
-
-        {/* PURPLE GLOW */}
-        <div className="absolute bottom-[-10%] right-[-10%] w-[700px] h-[700px] bg-purple-500/20 blur-[180px] rounded-full" />
-
-        {/* CENTER GLOW */}
-        <div className="absolute top-[35%] left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-cyan-400/10 blur-[140px] rounded-full" />
-
-        {/* GRID */}
-        <div className="absolute inset-0 opacity-[0.04] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:80px_80px]" />
-
-      </div>
-
-      {/* NAVBAR */}
+    <main className="bg-white text-neutral-950 min-h-screen pt-16 lg:pt-[72px]">
       <Navbar />
 
-      {/* HERO */}
-      <section className="relative pt-44 pb-28">
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-
-          <div className="grid lg:grid-cols-2 gap-20 items-center">
-
-            {/* LEFT */}
+      <section className="border-b border-neutral-200 py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
-
-              {/* BADGE */}
-              <div className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/10 bg-white/[0.05] backdrop-blur-xl">
-
-                <Sparkles
-                  size={16}
-                  className="text-blue-400"
-                />
-
-                <span className="text-sm text-gray-300">
-                  Intelligent Workspace Ecosystem
-                </span>
-
-              </div>
-
-              {/* TITLE */}
-              <h1 className="mt-10 text-6xl md:text-7xl xl:text-8xl font-bold leading-[0.95]">
-
-                The Future Of
-
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
-                  Workspaces
-                </span>
-
-              </h1>
-
-              {/* DESCRIPTION */}
-              <p className="mt-8 text-xl text-gray-400 leading-relaxed max-w-2xl">
-                Experience futuristic productivity systems,
-                intelligent workflows, premium collaboration,
-                and modern digital infrastructure engineered
-                for creators and businesses.
+              <p className="text-sm font-medium tracking-wide text-neutral-500 uppercase">
+                Workspace
               </p>
-
-              {/* BUTTONS */}
-              <div className="mt-12 flex flex-wrap items-center gap-5">
-
-                <button
-                  className="
-                    flex items-center gap-3
-                    px-8 py-4
-                    rounded-full
-                    bg-blue-600
-                    hover:bg-blue-500
-                    transition
-                    text-white
-                    font-semibold
-                  "
+              <h1 className="font-display mt-3 text-4xl font-bold tracking-tight text-neutral-950 sm:text-5xl lg:text-6xl">
+                Setups that stay out of your way
+              </h1>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-600 lg:text-lg">
+                Desks, docks, displays, and lighting curated so your space works as hard as you do.
+              </p>
+              <div className="mt-10 flex flex-wrap gap-3">
+                <Link
+                  href="/products"
+                  className="inline-flex items-center gap-2 bg-neutral-950 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-neutral-800"
                 >
-
-                  Explore Workspace
-
-                  <ArrowUpRight size={18} />
-
-                </button>
-
-                <button
-                  className="
-                    px-8 py-4
-                    rounded-full
-                    border border-white/10
-                    bg-white/[0.05]
-                    backdrop-blur-xl
-                    hover:bg-white/[0.08]
-                    transition
-                  "
+                  Explore workspace
+                  <ArrowRight size={16} />
+                </Link>
+                <Link
+                  href="/features"
+                  className="inline-flex items-center border border-neutral-200 px-7 py-3.5 text-sm font-semibold text-neutral-950 transition hover:border-neutral-950"
                 >
-                  Live Preview
-                </button>
-
+                  View features
+                </Link>
               </div>
-
             </div>
 
-            {/* RIGHT */}
-            <div>
-
-              <div
-                className="
-                  relative
-                  overflow-hidden
-                  rounded-[40px]
-                  border border-white/10
-                  bg-white/[0.04]
-                  backdrop-blur-2xl
-                  p-8
-                "
-              >
-
-                {/* TOP BAR */}
-                <div className="flex items-center justify-between">
-
-                  <div className="flex items-center gap-3">
-
-                    <div className="w-3 h-3 rounded-full bg-red-500" />
-
-                    <div className="w-3 h-3 rounded-full bg-yellow-500" />
-
-                    <div className="w-3 h-3 rounded-full bg-green-500" />
-
-                  </div>
-
-                  <div className="text-sm text-gray-500">
-                    Workspace Dashboard
-                  </div>
-
+            <div className="border border-neutral-200 bg-neutral-50 p-6 lg:p-8">
+              <div className="flex items-center justify-between border-b border-neutral-200 pb-4">
+                <div className="flex gap-2">
+                  <span className="h-2.5 w-2.5 rounded-full bg-neutral-300" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-neutral-300" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-neutral-300" />
                 </div>
-
-                {/* MAIN UI */}
-                <div className="mt-10 space-y-6">
-
-                  {/* CARD */}
-                  <div className="rounded-[28px] border border-white/10 bg-white/[0.04] p-6">
-
-                    <div className="flex items-center justify-between">
-
-                      <div>
-
-                        <p className="text-gray-500 text-sm">
-                          Workspace Performance
-                        </p>
-
-                        <h3 className="mt-2 text-4xl font-bold">
-                          98%
-                        </h3>
-
-                      </div>
-
-                      <div className="w-14 h-14 rounded-2xl bg-blue-500/20 flex items-center justify-center">
-
-                        <Cpu
-                          size={24}
-                          className="text-blue-400"
-                        />
-
-                      </div>
-
-                    </div>
-
-                  </div>
-
-                  {/* GRID */}
-                  <div className="grid grid-cols-2 gap-6">
-
-                    <div className="rounded-[28px] border border-white/10 bg-white/[0.04] p-6">
-
-                      <p className="text-gray-500 text-sm">
-                        Active Systems
-                      </p>
-
-                      <h3 className="mt-3 text-3xl font-bold">
-                        24+
-                      </h3>
-
-                    </div>
-
-                    <div className="rounded-[28px] border border-white/10 bg-white/[0.04] p-6">
-
-                      <p className="text-gray-500 text-sm">
-                        Cloud Sync
-                      </p>
-
-                      <h3 className="mt-3 text-3xl font-bold">
-                        Real-Time
-                      </h3>
-
-                    </div>
-
-                  </div>
-
-                  {/* LIST */}
-                  <div className="rounded-[28px] border border-white/10 bg-white/[0.04] p-6">
-
-                    <div className="space-y-4">
-
-                      {[
-                        "AI Workspace Connected",
-                        "Secure Infrastructure Active",
-                        "Real-Time Collaboration Enabled",
-                      ].map((item, index) => (
-
-                        <div
-                          key={index}
-                          className="flex items-center gap-3"
-                        >
-
-                          <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center">
-
-                            <Check
-                              size={16}
-                              className="text-blue-400"
-                            />
-
-                          </div>
-
-                          <p className="text-gray-300">
-                            {item}
-                          </p>
-
-                        </div>
-
-                      ))}
-
-                    </div>
-
-                  </div>
-
-                </div>
-
+                <p className="text-sm text-neutral-500">Workspace status</p>
               </div>
 
-            </div>
+              <div className="mt-6 space-y-4">
+                <div className="border border-neutral-200 bg-white p-5">
+                  <p className="text-sm text-neutral-500">Performance</p>
+                  <p className="font-display mt-2 text-4xl font-bold text-neutral-950">
+                    98%
+                  </p>
+                </div>
 
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="border border-neutral-200 bg-white p-5">
+                    <p className="text-sm text-neutral-500">Active systems</p>
+                    <p className="font-display mt-2 text-2xl font-bold text-neutral-950">
+                      24+
+                    </p>
+                  </div>
+                  <div className="border border-neutral-200 bg-white p-5">
+                    <p className="text-sm text-neutral-500">Cloud sync</p>
+                    <p className="font-display mt-2 text-2xl font-bold text-neutral-950">
+                      Live
+                    </p>
+                  </div>
+                </div>
+
+                <div className="border border-neutral-200 bg-white p-5">
+                  <ul className="space-y-3">
+                    {[
+                      "AI workspace connected",
+                      "Secure infrastructure active",
+                      "Real-time collaboration enabled",
+                    ].map((item) => (
+                      <li key={item} className="flex items-center gap-3 text-sm text-neutral-700">
+                        <Check size={16} className="text-neutral-950" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
-
         </div>
-
       </section>
 
-      {/* FEATURES */}
-      <section className="pb-40">
+      <section className="bg-neutral-50 py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <p className="text-sm font-medium tracking-wide text-neutral-500 uppercase">
+            Capabilities
+          </p>
+          <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-neutral-950 sm:text-4xl">
+            Built for focused work
+          </h2>
 
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-
-          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
-
-            {workspaceFeatures.map((feature, index) => {
-
+          <div className="mt-12 grid gap-px bg-neutral-200 md:grid-cols-2 xl:grid-cols-3">
+            {workspaceFeatures.map((feature) => {
               const Icon = feature.icon;
-
               return (
-
-                <div
-                  key={index}
-                  className="
-                    group
-                    relative
-                    overflow-hidden
-                    rounded-[38px]
-                    border border-white/10
-                    bg-white/[0.04]
-                    backdrop-blur-2xl
-                    p-8
-                    transition-all
-                    duration-500
-                    hover:-translate-y-3
-                    hover:border-blue-500/20
-                  "
-                >
-
-                  {/* GLOW */}
-                  <div className="absolute inset-0 bg-gradient-to-b from-blue-500/5 via-transparent to-purple-500/5 opacity-0 group-hover:opacity-100 transition duration-700" />
-
-                  {/* ICON */}
-                  <div className="relative w-16 h-16 rounded-2xl border border-white/10 bg-white/[0.05] flex items-center justify-center">
-
-                    <Icon
-                      size={28}
-                      className="text-blue-400"
-                    />
-
+                <article key={feature.title} className="bg-neutral-50 p-8">
+                  <div className="flex h-12 w-12 items-center justify-center border border-neutral-200 bg-white">
+                    <Icon size={22} className="text-neutral-950" />
                   </div>
-
-                  {/* CONTENT */}
-                  <div className="relative mt-10">
-
-                    <h2 className="text-3xl font-bold leading-tight">
-                      {feature.title}
-                    </h2>
-
-                    <p className="mt-5 text-gray-400 leading-relaxed">
-                      {feature.description}
-                    </p>
-
-                  </div>
-
-                </div>
-
+                  <h3 className="font-display mt-6 text-xl font-bold tracking-tight text-neutral-950">
+                    {feature.title}
+                  </h3>
+                  <p className="mt-3 text-base leading-relaxed text-neutral-600">
+                    {feature.description}
+                  </p>
+                </article>
               );
             })}
-
           </div>
-
         </div>
-
       </section>
 
-      {/* FOOTER */}
       <Footer />
-
     </main>
   );
 }

@@ -1,197 +1,80 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  Globe,
-  BadgeCheck,
-} from "lucide-react";
+
+const navLinks = [
+  { label: "Products", href: "/products" },
+  { label: "Features", href: "/features" },
+  { label: "Workspace", href: "/workspace" },
+  { label: "Reviews", href: "/reviews" },
+];
+
+const companyLinks = [
+  { label: "Contact", href: "/contact" },
+  { label: "Cart", href: "/cart" },
+  { label: "Support", href: "/contact" },
+];
 
 export default function Footer() {
   return (
-    <footer className="relative pt-24 pb-10 overflow-hidden">
+    <footer className="border-t border-neutral-800 bg-neutral-950 text-white">
+      <div className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr]">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+          >
+            <Link href="/" className="font-display text-2xl font-bold tracking-tight">
+              TECHSTORE
+            </Link>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-neutral-400">
+              A real tech store for desks, displays, audio, and connectivity — built for work that doesn’t quit.
+            </p>
+          </motion.div>
 
-      {/* BACKGROUND GLOW */}
-      <div className="absolute left-0 top-0 w-[300px] h-[300px] bg-blue-500/10 blur-[120px] rounded-full" />
-
-      <div className="absolute right-0 bottom-0 w-[300px] h-[300px] bg-purple-500/10 blur-[120px] rounded-full" />
-
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-
-        {/* MAIN FOOTER */}
-        <div
-          className="
-            rounded-[36px]
-            border border-white/10
-            bg-white/[0.05]
-            backdrop-blur-2xl
-            p-8 lg:p-12
-          "
-        >
-
-          <div className="grid lg:grid-cols-2 gap-14">
-
-            {/* LEFT */}
-            <div>
-
-              {/* LOGO */}
-              <motion.div
-                whileHover={{ scale: 1.02 }}
-                className="inline-block"
-              >
-                <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-
-                  TechFound
-
-                  <span
-                    className="
-                      text-transparent
-                      bg-clip-text
-                      bg-gradient-to-r
-                      from-blue-400
-                      to-purple-400
-                    "
+          <div>
+            <h3 className="text-xs font-semibold tracking-[0.2em] text-neutral-500 uppercase">
+              Shop
+            </h3>
+            <ul className="mt-5 flex flex-col gap-3">
+              {navLinks.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="text-sm text-neutral-300 transition hover:text-white"
                   >
-                    {" "}
-                    Technologies
-                  </span>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-                </h2>
-              </motion.div>
-
-              {/* TEXT */}
-              <p className="mt-5 text-gray-400 leading-relaxed max-w-lg">
-                Building futuristic digital experiences,
-                modern applications, and premium web systems.
-              </p>
-
-              {/* SOCIAL */}
-              <div className="flex items-center gap-4 mt-8">
-
-                {[Globe, BadgeCheck].map((Icon, index) => (
-                  <motion.button
-                    key={index}
-                    whileHover={{
-                      scale: 1.05,
-                      y: -2,
-                    }}
-                    whileTap={{
-                      scale: 0.95,
-                    }}
-                    className="
-                      w-11 h-11
-                      rounded-2xl
-                      border border-white/10
-                      bg-white/[0.05]
-                      flex items-center justify-center
-                      hover:bg-blue-600
-                      transition
-                    "
+          <div>
+            <h3 className="text-xs font-semibold tracking-[0.2em] text-neutral-500 uppercase">
+              Help
+            </h3>
+            <ul className="mt-5 flex flex-col gap-3">
+              {companyLinks.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="text-sm text-neutral-300 transition hover:text-white"
                   >
-                    <Icon size={18} />
-                  </motion.button>
-                ))}
-
-              </div>
-            </div>
-
-            {/* RIGHT */}
-            <div className="grid grid-cols-2 gap-10">
-
-              {/* LINKS */}
-              <div>
-
-                <h3 className="text-lg font-semibold">
-                  Navigation
-                </h3>
-
-                <div className="mt-6 flex flex-col gap-4 text-gray-400">
-
-                  {[
-                    "Products",
-                    "Features",
-                    "Workspace",
-                    "Reviews",
-                  ].map((item) => (
-                    <a
-                      key={item}
-                      href="#"
-                      className="
-                        flex items-center gap-2
-                        hover:text-white
-                        transition
-                      "
-                    >
-                      {item}
-
-                      <ArrowUpRight size={14} />
-                    </a>
-                  ))}
-
-                </div>
-              </div>
-
-              {/* COMPANY */}
-              <div>
-
-                <h3 className="text-lg font-semibold">
-                  Company
-                </h3>
-
-                <div className="mt-6 flex flex-col gap-4 text-gray-400">
-
-                  {[
-                    "About",
-                    "Privacy",
-                    "Terms",
-                    "Support",
-                  ].map((item) => (
-                    <a
-                      key={item}
-                      href="#"
-                      className="
-                        flex items-center gap-2
-                        hover:text-white
-                        transition
-                      "
-                    >
-                      {item}
-
-                      <ArrowUpRight size={14} />
-                    </a>
-                  ))}
-
-                </div>
-              </div>
-
-            </div>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* BOTTOM */}
-        <div className="mt-8 flex flex-col lg:flex-row items-center justify-between gap-4 text-gray-500 text-sm">
-
-          <p>
-            © 2026 TechFound Technologies Pvt Ltd.
-          </p>
-
-          <div className="flex items-center gap-6">
-
-            <a
-              href="#"
-              className="hover:text-white transition"
-            >
-              Privacy
-            </a>
-
-            <a
-              href="#"
-              className="hover:text-white transition"
-            >
-              Terms
-            </a>
-
-          </div>
+        <div className="mt-14 flex flex-col gap-3 border-t border-neutral-800 pt-8 text-sm text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 TechStore. All rights reserved.</p>
+          <p>Built by Yash Patil.</p>
         </div>
       </div>
     </footer>

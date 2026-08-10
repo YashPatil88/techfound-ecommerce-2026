@@ -1,333 +1,126 @@
 import Navbar from "@/components/navbar/Navbar";
 import Footer from "@/components/footer/Footer";
+import { Mail, Phone, MapPin, Globe, ArrowRight } from "lucide-react";
 
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Globe,
-  ArrowUpRight,
-  Sparkles,
-} from "lucide-react";
+const contactInfo = [
+  {
+    icon: Mail,
+    title: "Email",
+    value: "hello@techstore.com",
+  },
+  {
+    icon: Phone,
+    title: "Phone",
+    value: "+91 98765 43210",
+  },
+  {
+    icon: MapPin,
+    title: "Location",
+    value: "Pune, Maharashtra, India",
+  },
+  {
+    icon: Globe,
+    title: "Website",
+    value: "techstore.com",
+  },
+];
 
 export default function ContactPage() {
   return (
-    <main className="bg-[#050816] text-white overflow-hidden relative min-h-screen isolate">
-
-      {/* BACKGROUND */}
-      <div className="fixed inset-0 -z-10 overflow-hidden bg-[#050816]">
-
-        {/* MAIN GRADIENT */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.15),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(168,85,247,0.12),transparent_35%)]" />
-
-        {/* BLUE GLOW */}
-        <div className="absolute top-[-10%] left-[-10%] w-[700px] h-[700px] bg-blue-500/20 blur-[180px] rounded-full" />
-
-        {/* PURPLE GLOW */}
-        <div className="absolute bottom-[-10%] right-[-10%] w-[700px] h-[700px] bg-purple-500/20 blur-[180px] rounded-full" />
-
-        {/* CENTER LIGHT */}
-        <div className="absolute top-[35%] left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-cyan-400/10 blur-[140px] rounded-full" />
-
-        {/* GRID */}
-        <div className="absolute inset-0 opacity-[0.04] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:80px_80px]" />
-
-      </div>
-
-      {/* NAVBAR */}
+    <main className="bg-white text-neutral-950 min-h-screen pt-16 lg:pt-[72px]">
       <Navbar />
 
-      {/* HERO */}
-      <section className="relative pt-44 pb-24">
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-
-          <div className="max-w-4xl">
-
-            {/* BADGE */}
-            <div className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/10 bg-white/[0.05] backdrop-blur-xl">
-
-              <Sparkles
-                size={16}
-                className="text-blue-400"
-              />
-
-              <span className="text-sm text-gray-300">
-                Contact TechFound
-              </span>
-
-            </div>
-
-            {/* TITLE */}
-            <h1 className="mt-10 text-6xl md:text-7xl xl:text-8xl font-bold leading-[0.95]">
-
-              Let’s Build
-
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
-                The Future
-              </span>
-
-            </h1>
-
-            {/* DESCRIPTION */}
-            <p className="mt-8 text-xl text-gray-400 leading-relaxed max-w-2xl">
-              Connect with TechFound Technologies to
-              discuss modern digital systems, futuristic
-              products, intelligent platforms, and premium
-              digital experiences.
-            </p>
-
-          </div>
-
+      <section className="border-b border-neutral-200 bg-neutral-50 py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <p className="text-sm font-medium tracking-wide text-neutral-500 uppercase">
+            Contact
+          </p>
+          <h1 className="font-display mt-3 text-4xl font-bold tracking-tight text-neutral-950 sm:text-5xl lg:text-6xl">
+            Talk to TECHSTORE
+          </h1>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-600 lg:text-lg">
+            Questions about products, bulk orders, or partnerships — we reply within one business day.
+          </p>
         </div>
-
       </section>
 
-      {/* CONTACT SECTION */}
-      <section className="pb-40">
+      <section className="py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <h2 className="font-display text-2xl font-bold tracking-tight text-neutral-950">
+                Contact information
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-neutral-600">
+                Reach our team for product inquiries, collaborations, and support.
+              </p>
 
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-
-          <div className="grid lg:grid-cols-2 gap-10">
-
-            {/* LEFT SIDE */}
-            <div
-              className="
-                relative
-                overflow-hidden
-                rounded-[40px]
-                border border-white/10
-                bg-white/[0.04]
-                backdrop-blur-2xl
-                p-10
-              "
-            >
-
-              {/* GLOW */}
-              <div className="absolute inset-0 bg-gradient-to-b from-blue-500/5 to-purple-500/5" />
-
-              <div className="relative">
-
-                <h2 className="text-4xl font-bold">
-                  Contact Information
-                </h2>
-
-                <p className="mt-5 text-gray-400 leading-relaxed">
-                  Reach out to our team for partnerships,
-                  product inquiries, collaborations, and
-                  modern digital solutions.
-                </p>
-
-                {/* CONTACT CARDS */}
-                <div className="mt-12 space-y-6">
-
-                  {[
-                    {
-                      icon: Mail,
-                      title: "Email",
-                      value: "hello@techfound.com",
-                    },
-
-                    {
-                      icon: Phone,
-                      title: "Phone",
-                      value: "+91 98765 43210",
-                    },
-
-                    {
-                      icon: MapPin,
-                      title: "Location",
-                      value: "Pune, Maharashtra, India",
-                    },
-
-                    {
-                      icon: Globe,
-                      title: "Website",
-                      value: "techfound.com",
-                    },
-                  ].map((item, index) => {
-
-                    const Icon = item.icon;
-
-                    return (
-
-                      <div
-                        key={index}
-                        className="
-                          flex items-center gap-5
-                          rounded-[28px]
-                          border border-white/10
-                          bg-white/[0.04]
-                          p-6
-                        "
-                      >
-
-                        <div
-                          className="
-                            w-14 h-14
-                            rounded-2xl
-                            border border-white/10
-                            bg-white/[0.05]
-                            flex items-center justify-center
-                          "
-                        >
-
-                          <Icon
-                            size={24}
-                            className="text-blue-400"
-                          />
-
-                        </div>
-
-                        <div>
-
-                          <p className="text-sm text-gray-500">
-                            {item.title}
-                          </p>
-
-                          <h3 className="mt-1 text-lg font-semibold">
-                            {item.value}
-                          </h3>
-
-                        </div>
-
+              <div className="mt-10 space-y-0 divide-y divide-neutral-200 border-y border-neutral-200">
+                {contactInfo.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.title}
+                      className="flex items-center gap-4 py-5"
+                    >
+                      <div className="flex h-11 w-11 items-center justify-center border border-neutral-200 bg-neutral-50">
+                        <Icon size={20} className="text-neutral-950" />
                       </div>
-
-                    );
-                  })}
-
-                </div>
-
+                      <div>
+                        <p className="text-sm text-neutral-500">{item.title}</p>
+                        <p className="mt-0.5 font-medium text-neutral-950">
+                          {item.value}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-
             </div>
 
-            {/* RIGHT SIDE */}
-            <div
-              className="
-                relative
-                overflow-hidden
-                rounded-[40px]
-                border border-white/10
-                bg-white/[0.04]
-                backdrop-blur-2xl
-                p-10
-              "
-            >
+            <div className="border border-neutral-200 bg-neutral-50 p-6 lg:p-8">
+              <h2 className="font-display text-2xl font-bold tracking-tight text-neutral-950">
+                Send a message
+              </h2>
+              <p className="mt-3 text-base text-neutral-600">
+                Tell us what you need — products, setups, or support.
+              </p>
 
-              {/* GLOW */}
-              <div className="absolute inset-0 bg-gradient-to-b from-blue-500/5 to-purple-500/5" />
-
-              <div className="relative">
-
-                <h2 className="text-4xl font-bold">
-                  Send Message
-                </h2>
-
-                <p className="mt-5 text-gray-400 leading-relaxed">
-                  Let’s discuss your futuristic product,
-                  digital platform, or modern workspace idea.
-                </p>
-
-                {/* FORM */}
-                <div className="mt-12 space-y-6">
-
-                  <input
-                    type="text"
-                    placeholder="Your Name"
-                    className="
-                      w-full
-                      px-6 py-5
-                      rounded-2xl
-                      border border-white/10
-                      bg-white/[0.05]
-                      backdrop-blur-xl
-                      outline-none
-                      focus:border-blue-500
-                    "
-                  />
-
-                  <input
-                    type="email"
-                    placeholder="Your Email"
-                    className="
-                      w-full
-                      px-6 py-5
-                      rounded-2xl
-                      border border-white/10
-                      bg-white/[0.05]
-                      backdrop-blur-xl
-                      outline-none
-                      focus:border-blue-500
-                    "
-                  />
-
-                  <input
-                    type="text"
-                    placeholder="Subject"
-                    className="
-                      w-full
-                      px-6 py-5
-                      rounded-2xl
-                      border border-white/10
-                      bg-white/[0.05]
-                      backdrop-blur-xl
-                      outline-none
-                      focus:border-blue-500
-                    "
-                  />
-
-                  <textarea
-                    placeholder="Your Message"
-                    rows={6}
-                    className="
-                      w-full
-                      px-6 py-5
-                      rounded-2xl
-                      border border-white/10
-                      bg-white/[0.05]
-                      backdrop-blur-xl
-                      outline-none
-                      resize-none
-                      focus:border-blue-500
-                    "
-                  />
-
-                  {/* BUTTON */}
-                  <button
-                    className="
-                      flex items-center gap-3
-                      px-8 py-4
-                      rounded-full
-                      bg-blue-600
-                      hover:bg-blue-500
-                      transition
-                      text-white
-                      font-semibold
-                    "
-                  >
-
-                    Send Message
-
-                    <ArrowUpRight size={18} />
-
-                  </button>
-
-                </div>
-
-              </div>
-
+              <form className="mt-8 space-y-4">
+                <input
+                  type="text"
+                  placeholder="Your name"
+                  className="w-full border border-neutral-200 bg-white px-4 py-3.5 text-sm text-neutral-950 outline-none transition placeholder:text-neutral-400 focus:border-neutral-950"
+                />
+                <input
+                  type="email"
+                  placeholder="Your email"
+                  className="w-full border border-neutral-200 bg-white px-4 py-3.5 text-sm text-neutral-950 outline-none transition placeholder:text-neutral-400 focus:border-neutral-950"
+                />
+                <input
+                  type="text"
+                  placeholder="Subject"
+                  className="w-full border border-neutral-200 bg-white px-4 py-3.5 text-sm text-neutral-950 outline-none transition placeholder:text-neutral-400 focus:border-neutral-950"
+                />
+                <textarea
+                  placeholder="Your message"
+                  rows={6}
+                  className="w-full resize-none border border-neutral-200 bg-white px-4 py-3.5 text-sm text-neutral-950 outline-none transition placeholder:text-neutral-400 focus:border-neutral-950"
+                />
+                <button
+                  type="button"
+                  className="inline-flex items-center gap-2 bg-neutral-950 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-neutral-800"
+                >
+                  Send message
+                  <ArrowRight size={16} />
+                </button>
+              </form>
             </div>
-
           </div>
-
         </div>
-
       </section>
 
-      {/* FOOTER */}
       <Footer />
-
     </main>
   );
 }

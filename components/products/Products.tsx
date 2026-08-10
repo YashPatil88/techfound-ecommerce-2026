@@ -1,60 +1,34 @@
 "use client";
 
 import Link from "next/link";
-
 import { motion } from "framer-motion";
-
-import {
-  ArrowUpRight,
-  ShoppingBag,
-  Star,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const products = [
   {
     id: "ai-desk-pro",
-
     title: "AI Desk Pro",
-
-    subtitle:
-      "Intelligent workspace ecosystem",
-
-    price: "$299",
-
-    tag: "Best Seller",
-
+    subtitle: "Height-adjustable smart desk",
+    price: "₹24,999",
+    tag: "Best seller",
     image:
       "https://images.unsplash.com/photo-1496171367470-9ed9a91ea931?q=80&w=1400&auto=format&fit=crop",
   },
-
   {
     id: "smart-light-x",
-
     title: "Smart Light X",
-
-    subtitle:
-      "Adaptive ambient lighting",
-
-    price: "$149",
-
-    tag: "New Launch",
-
+    subtitle: "Adaptive desk lighting",
+    price: "₹12,499",
+    tag: "New",
     image:
       "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1400&auto=format&fit=crop",
   },
-
   {
     id: "wireless-hub",
-
     title: "Wireless Hub",
-
-    subtitle:
-      "Future-ready connectivity",
-
-    price: "$199",
-
-    tag: "Premium",
-
+    subtitle: "Multi-device docking",
+    price: "₹16,499",
+    tag: "Popular",
     image:
       "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?q=80&w=1400&auto=format&fit=crop",
   },
@@ -62,272 +36,77 @@ const products = [
 
 export default function Products() {
   return (
-    <section className="relative py-40 overflow-hidden">
-
-      {/* BACKGROUND */}
-      <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-500/10 blur-[160px] rounded-full" />
-
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-500/10 blur-[160px] rounded-full" />
-
-      {/* GRID */}
-      <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:80px_80px]" />
-
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-
-        {/* HEADER */}
-        <div className="flex flex-col lg:flex-row items-end justify-between gap-10">
-
+    <section className="bg-white py-20 lg:py-28">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <motion.div
-            initial={{
-              opacity: 0,
-              y: 40,
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              duration: 0.8,
-            }}
-            viewport={{
-              once: true,
-            }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
           >
-
-            {/* BADGE */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.05] backdrop-blur-xl">
-
-              <ShoppingBag
-                size={16}
-                className="text-blue-400"
-              />
-
-              <span className="text-sm text-gray-300">
-                Featured Collection
-              </span>
-
-            </div>
-
-            {/* TITLE */}
-            <h2 className="mt-8 text-5xl md:text-6xl xl:text-7xl font-bold leading-[1]">
-
-              Crafted For
-
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
-                Digital Creators
-              </span>
-
+            <p className="text-sm font-medium tracking-wide text-neutral-500 uppercase">
+              Featured
+            </p>
+            <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-neutral-950 sm:text-4xl lg:text-5xl">
+              Shop the lineup
             </h2>
-
           </motion.div>
 
-          {/* DESCRIPTION */}
-          <motion.p
-            initial={{
-              opacity: 0,
-              y: 40,
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              duration: 1,
-            }}
-            viewport={{
-              once: true,
-            }}
-            className="max-w-md text-gray-400 leading-relaxed text-lg"
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            viewport={{ once: true }}
           >
-            Premium workspace systems engineered
-            for productivity, creativity, and
-            modern digital performance.
-          </motion.p>
-
+            <Link
+              href="/products"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-neutral-950 underline-offset-4 hover:underline"
+            >
+              View all products
+              <ArrowRight size={16} />
+            </Link>
+          </motion.div>
         </div>
 
-        {/* PRODUCT GRID */}
-        <div className="grid lg:grid-cols-3 gap-8 mt-24">
-
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-8">
           {products.map((product, index) => (
-
-            <Link
-              key={product.id}
-              href={`/products/${product.id}`}
-              className="block"
-            >
-
-              <motion.div
-                initial={{
-                  opacity: 0,
-                  y: 80,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                transition={{
-                  duration: 0.8,
-                  delay: index * 0.15,
-                }}
-                viewport={{
-                  once: true,
-                }}
-                whileHover={{
-                  y: -12,
-                }}
-                className="
-                  group
-                  relative
-                  overflow-hidden
-                  rounded-[40px]
-                  border border-white/10
-                  bg-white/[0.05]
-                  backdrop-blur-2xl
-                  cursor-pointer
-                "
+            <Link key={product.id} href={`/products/${product.id}`} className="group block">
+              <motion.article
+                initial={{ opacity: 0, y: 32 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: index * 0.08 }}
+                viewport={{ once: true }}
               >
-
-                {/* GLOW */}
-                <div className="absolute inset-0 bg-gradient-to-b from-blue-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition duration-700" />
-
-                {/* IMAGE */}
-                <div className="relative overflow-hidden">
-
+                <div className="relative aspect-[4/5] overflow-hidden bg-neutral-100">
                   <img
                     src={product.image}
                     alt={product.title}
-                    className="
-                      h-[500px]
-                      w-full
-                      object-cover
-                      group-hover:scale-110
-                      transition duration-700
-                    "
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
                   />
-
-                  {/* OVERLAY */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-
-                  {/* TAG */}
-                  <div className="absolute top-6 left-6">
-
-                    <div
-                      className="
-                        px-4 py-2
-                        rounded-full
-                        border border-white/10
-                        bg-black/40
-                        backdrop-blur-xl
-                        text-sm
-                      "
-                    >
-                      {product.tag}
-                    </div>
-
-                  </div>
-
-                  {/* ARROW */}
-                  <motion.div
-                    whileHover={{
-                      scale: 1.08,
-                    }}
-                    className="
-                      absolute top-6 right-6
-                      w-14 h-14
-                      rounded-2xl
-                      border border-white/10
-                      bg-black/40
-                      backdrop-blur-xl
-                      flex items-center justify-center
-                    "
-                  >
-
-                    <ArrowUpRight size={22} />
-
-                  </motion.div>
-
-                  {/* BOTTOM CONTENT */}
-                  <div className="absolute bottom-6 left-6 right-6">
-
-                    <div
-                      className="
-                        p-6
-                        rounded-[28px]
-                        border border-white/10
-                        bg-black/30
-                        backdrop-blur-2xl
-                      "
-                    >
-
-                      {/* RATING */}
-                      <div className="flex items-center gap-2 mb-5">
-
-                        <Star
-                          size={18}
-                          fill="#facc15"
-                          className="text-yellow-400"
-                        />
-
-                        <p className="text-sm text-gray-300">
-                          4.9 Premium Rating
-                        </p>
-
-                      </div>
-
-                      {/* TITLE */}
-                      <h3 className="text-3xl font-bold">
-                        {product.title}
-                      </h3>
-
-                      {/* SUBTITLE */}
-                      <p className="mt-3 text-gray-400">
-                        {product.subtitle}
-                      </p>
-
-                      {/* PRICE */}
-                      <div className="mt-8 flex items-center justify-between">
-
-                        <div>
-
-                          <p className="text-sm text-gray-500">
-                            Starting From
-                          </p>
-
-                          <h2 className="mt-2 text-3xl font-bold text-blue-400">
-                            {product.price}
-                          </h2>
-
-                        </div>
-
-                        {/* BUTTON */}
-                        <button
-                          className="
-                            px-6 py-3
-                            rounded-full
-                            bg-white
-                            text-black
-                            font-medium
-                            hover:bg-blue-500
-                            hover:text-white
-                            transition
-                          "
-                        >
-                          View
-                        </button>
-
-                      </div>
-
-                    </div>
-                  </div>
+                  <span className="absolute top-4 left-4 bg-white px-2.5 py-1 text-xs font-semibold tracking-wide text-neutral-950 uppercase">
+                    {product.tag}
+                  </span>
                 </div>
 
-              </motion.div>
+                <div className="mt-5 flex items-start justify-between gap-4">
+                  <div>
+                    <h3 className="font-display text-lg font-semibold tracking-tight text-neutral-950">
+                      {product.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-neutral-500">{product.subtitle}</p>
+                  </div>
+                  <p className="font-display text-lg font-semibold text-neutral-950">
+                    {product.price}
+                  </p>
+                </div>
 
+                <p className="mt-4 text-sm font-medium text-neutral-950 opacity-0 transition group-hover:opacity-100">
+                  View details →
+                </p>
+              </motion.article>
             </Link>
-
           ))}
-
         </div>
       </div>
     </section>

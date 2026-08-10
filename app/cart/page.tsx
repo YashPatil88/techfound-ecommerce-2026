@@ -1,13 +1,9 @@
 "use client";
 
-import {
-  useState,
-  useEffect,
-} from "react";
-
+import { useState, useEffect } from "react";
+import Link from "next/link";
 import Navbar from "@/components/navbar/Navbar";
 import Footer from "@/components/footer/Footer";
-
 import {
   ShoppingBag,
   Trash2,
@@ -15,584 +11,259 @@ import {
   Minus,
   ArrowRight,
   ShieldCheck,
-  Sparkles,
   X,
 } from "lucide-react";
 
-const initialCart: any[] = [];
-
 export default function CartPage() {
+  const [cartItems, setCartItems] = useState<any[]>([]);
+  const [showPopup, setShowPopup] = useState(false);
 
-const [cartItems, setCartItems] =
-  useState<any[]>([]);
-
-    useEffect(() => {
-
-  const storedCart =
-    JSON.parse(
+  useEffect(() => {
+    const storedCart = JSON.parse(
       localStorage.getItem("cart") || "[]"
     );
+    setCartItems(storedCart);
+  }, []);
 
-  setCartItems(storedCart);
-
-}, []);
-
-  const [showPopup, setShowPopup] =
-    useState(false);
-
-  // INCREASE QUANTITY
   const increaseQuantity = (id: number) => {
-
     setCartItems((prev) =>
       prev.map((item) =>
         item.id === id
-          ? {
-              ...item,
-              quantity: item.quantity + 1,
-            }
+          ? { ...item, quantity: item.quantity + 1 }
           : item
       )
     );
   };
 
-  // DECREASE QUANTITY
   const decreaseQuantity = (id: number) => {
-
     setCartItems((prev) =>
       prev.map((item) =>
         item.id === id && item.quantity > 1
-          ? {
-              ...item,
-              quantity: item.quantity - 1,
-            }
+          ? { ...item, quantity: item.quantity - 1 }
           : item
       )
     );
   };
 
-  // DELETE ITEM
- const deleteItem = (id: number) => {
+  const deleteItem = (id: number) => {
+    const updatedCart = cartItems.filter((item) => item.id !== id);
+    setCartItems(updatedCart);
+    localStorage.setItem("cart", JSON.stringify(updatedCart));
+  };
 
-  const updatedCart =
-    cartItems.filter(
-      (item) => item.id !== id
-    );
-
-  setCartItems(updatedCart);
-
-  localStorage.setItem(
-    "cart",
-    JSON.stringify(updatedCart)
-  );
-};
-
-  // CALCULATIONS
   const subtotal = cartItems.reduce(
-    (acc, item) =>
-      acc + item.price * item.quantity,
+    (acc, item) => acc + item.price * item.quantity,
     0
   );
 
-  const shipping =
-    cartItems.length > 0 ? 25 : 0;
-
+  const shipping = cartItems.length > 0 ? 99 : 0;
   const total = subtotal + shipping;
 
   return (
-    <main className="bg-[#050816] text-white overflow-hidden relative min-h-screen isolate">
-
-      {/* BACKGROUND */}
-      <div className="fixed inset-0 -z-10 overflow-hidden bg-[#050816]">
-
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.15),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(168,85,247,0.12),transparent_35%)]" />
-
-        <div className="absolute top-[-10%] left-[-10%] w-[700px] h-[700px] bg-blue-500/20 blur-[180px] rounded-full" />
-
-        <div className="absolute bottom-[-10%] right-[-10%] w-[700px] h-[700px] bg-purple-500/20 blur-[180px] rounded-full" />
-
-        <div className="absolute inset-0 opacity-[0.04] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:80px_80px]" />
-
-      </div>
-
-      {/* NAVBAR */}
+    <main className="bg-white text-neutral-950 min-h-screen pt-16 lg:pt-[72px]">
       <Navbar />
 
-      {/* HERO */}
-      <section className="relative pt-44 pb-20">
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-
-          <div className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/10 bg-white/[0.05] backdrop-blur-xl">
-
-            <Sparkles
-              size={16}
-              className="text-blue-400"
-            />
-
-            <span className="text-sm text-gray-300">
-              Premium Checkout Experience
-            </span>
-
-          </div>
-
-          <h1 className="mt-10 text-6xl md:text-7xl font-bold leading-[0.95]">
-
-            Your
-
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
-              Cart
-            </span>
-
-          </h1>
-
-          <p className="mt-8 text-xl text-gray-400 leading-relaxed max-w-2xl">
-            Review your futuristic workspace products
-            and continue your premium digital experience.
+      <section className="border-b border-neutral-200 bg-neutral-50 py-16 lg:py-20">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <p className="text-sm font-medium tracking-wide text-neutral-500 uppercase">
+            Cart
           </p>
-
+          <h1 className="font-display mt-3 text-4xl font-bold tracking-tight text-neutral-950 sm:text-5xl">
+            Your cart
+          </h1>
+          <p className="mt-4 max-w-xl text-base text-neutral-600">
+            Review your items and continue to checkout when you&apos;re ready.
+          </p>
         </div>
-
       </section>
 
-      {/* CART */}
-      <section className="pb-40">
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-
+      <section className="py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
           {cartItems.length === 0 ? (
-
-            <div
-              className="
-                rounded-[40px]
-                border border-white/10
-                bg-white/[0.04]
-                backdrop-blur-2xl
-                p-20
-                text-center
-              "
-            >
-
+            <div className="border border-neutral-200 bg-neutral-50 px-6 py-20 text-center">
               <ShoppingBag
-                size={60}
-                className="mx-auto text-blue-400"
+                size={40}
+                className="mx-auto text-neutral-950"
               />
-
-              <h2 className="mt-8 text-4xl font-bold">
-                Your Cart Is Empty
+              <h2 className="font-display mt-6 text-3xl font-bold tracking-tight text-neutral-950">
+                Your cart is empty
               </h2>
-
-              <p className="mt-5 text-gray-400">
-                Add futuristic products to continue.
+              <p className="mt-3 text-neutral-600">
+                Browse the store and add products to get started.
               </p>
-
+              <Link
+                href="/products"
+                className="mt-8 inline-flex items-center gap-2 bg-neutral-950 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-neutral-800"
+              >
+                Shop products
+                <ArrowRight size={16} />
+              </Link>
             </div>
-
           ) : (
-
-            <div className="grid lg:grid-cols-3 gap-10">
-
-              {/* LEFT */}
-              <div className="lg:col-span-2 space-y-8">
-
+            <div className="grid gap-12 lg:grid-cols-3">
+              <div className="space-y-6 lg:col-span-2">
                 {cartItems.map((item) => (
-
                   <div
                     key={item.id}
-                    className="
-                      relative
-                      overflow-hidden
-                      rounded-[38px]
-                      border border-white/10
-                      bg-white/[0.04]
-                      backdrop-blur-2xl
-                      p-6
-                    "
+                    className="flex flex-col gap-6 border border-neutral-200 p-4 sm:flex-row sm:p-5"
                   >
-
-                    <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-purple-500/5" />
-
-                    <div className="relative flex flex-col md:flex-row gap-6">
-
-                      {/* IMAGE */}
-                      <div className="relative overflow-hidden rounded-[28px] w-full md:w-[260px] h-[240px]">
-
-                        <img
-                          src={item.image}
-                          alt={item.title}
-                          className="w-full h-full object-cover"
-                        />
-
-                      </div>
-
-                      {/* CONTENT */}
-                      <div className="flex-1 flex flex-col justify-between">
-
-                        <div>
-
-                          <div className="inline-flex px-4 py-2 rounded-full border border-white/10 bg-white/[0.05] text-sm text-gray-300">
-                            {item.category}
-                          </div>
-
-                          <h2 className="mt-5 text-4xl font-bold">
-                            {item.title}
-                          </h2>
-
-                          <p className="mt-4 text-gray-400 leading-relaxed">
-                            Premium futuristic digital product
-                            engineered for modern creators.
-                          </p>
-
-                        </div>
-
-                        {/* BOTTOM */}
-                        <div className="mt-8 flex flex-wrap items-center justify-between gap-5">
-
-                          {/* QUANTITY */}
-                          <div
-                            className="
-                              flex items-center gap-4
-                              rounded-full
-                              border border-white/10
-                              bg-white/[0.05]
-                              px-5 py-3
-                            "
-                          >
-
-                            <button
-                              onClick={() =>
-                                decreaseQuantity(item.id)
-                              }
-                            >
-                              <Minus size={18} />
-                            </button>
-
-                            <span className="font-semibold">
-                              {item.quantity}
-                            </span>
-
-                            <button
-                              onClick={() =>
-                                increaseQuantity(item.id)
-                              }
-                            >
-                              <Plus size={18} />
-                            </button>
-
-                          </div>
-
-                          {/* PRICE */}
-                          <div className="flex items-center gap-6">
-
-                            <h3 className="text-3xl font-bold text-blue-400">
-                              $
-                              {item.price *
-                                item.quantity}
-                            </h3>
-
-                            <button
-                              onClick={() =>
-                                deleteItem(item.id)
-                              }
-                              className="
-                                w-12 h-12
-                                rounded-2xl
-                                border border-white/10
-                                bg-white/[0.05]
-                                flex items-center justify-center
-                                hover:bg-red-500
-                                transition
-                              "
-                            >
-
-                              <Trash2 size={18} />
-
-                            </button>
-
-                          </div>
-
-                        </div>
-
-                      </div>
-
+                    <div className="h-48 w-full shrink-0 overflow-hidden bg-neutral-100 sm:h-40 sm:w-40">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="h-full w-full object-cover"
+                      />
                     </div>
 
-                  </div>
-
-                ))}
-
-              </div>
-
-              {/* RIGHT */}
-              <div>
-
-                <div
-                  className="
-                    sticky top-32
-                    relative
-                    overflow-hidden
-                    rounded-[38px]
-                    border border-white/10
-                    bg-white/[0.04]
-                    backdrop-blur-2xl
-                    p-8
-                  "
-                >
-
-                  <div className="absolute inset-0 bg-gradient-to-b from-blue-500/5 to-purple-500/5" />
-
-                  <div className="relative">
-
-                    {/* TITLE */}
-                    <div className="flex items-center gap-3">
-
-                      <div
-                        className="
-                          w-14 h-14
-                          rounded-2xl
-                          border border-white/10
-                          bg-white/[0.05]
-                          flex items-center justify-center
-                        "
-                      >
-
-                        <ShoppingBag
-                          size={24}
-                          className="text-blue-400"
-                        />
-
-                      </div>
-
+                    <div className="flex flex-1 flex-col justify-between">
                       <div>
-
-                        <p className="text-sm text-gray-500">
-                          Order Summary
+                        <p className="text-xs font-semibold tracking-wide text-neutral-500 uppercase">
+                          {item.category}
                         </p>
-
-                        <h2 className="text-3xl font-bold">
-                          Checkout
+                        <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-neutral-950">
+                          {item.title}
                         </h2>
-
                       </div>
 
+                      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                        <div className="flex items-center gap-4 border border-neutral-200 px-4 py-2.5">
+                          <button
+                            type="button"
+                            onClick={() => decreaseQuantity(item.id)}
+                            aria-label="Decrease quantity"
+                          >
+                            <Minus size={16} />
+                          </button>
+                          <span className="min-w-6 text-center text-sm font-semibold">
+                            {item.quantity}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => increaseQuantity(item.id)}
+                            aria-label="Increase quantity"
+                          >
+                            <Plus size={16} />
+                          </button>
+                        </div>
+
+                        <div className="flex items-center gap-4">
+                          <p className="font-display text-xl font-bold text-neutral-950">
+                            ₹{(item.price * item.quantity).toLocaleString("en-IN")}
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => deleteItem(item.id)}
+                            className="flex h-10 w-10 items-center justify-center border border-neutral-200 text-neutral-950 transition hover:bg-neutral-100"
+                            aria-label="Remove item"
+                          >
+                            <Trash2 size={16} />
+                          </button>
+                        </div>
+                      </div>
                     </div>
-
-                    {/* SUMMARY */}
-                    <div className="mt-10 space-y-6">
-
-                      <div className="flex items-center justify-between">
-
-                        <p className="text-gray-400">
-                          Subtotal
-                        </p>
-
-                        <p className="font-semibold">
-                          ${subtotal}
-                        </p>
-
-                      </div>
-
-                      <div className="flex items-center justify-between">
-
-                        <p className="text-gray-400">
-                          Shipping
-                        </p>
-
-                        <p className="font-semibold">
-                          ${shipping}
-                        </p>
-
-                      </div>
-
-                      <div className="border-t border-white/10 pt-6 flex items-center justify-between">
-
-                        <h3 className="text-xl font-semibold">
-                          Total
-                        </h3>
-
-                        <h3 className="text-3xl font-bold text-blue-400">
-                          ${total}
-                        </h3>
-
-                      </div>
-
-                    </div>
-
-                    {/* SECURITY */}
-                    <div
-                      className="
-                        mt-8
-                        rounded-[28px]
-                        border border-white/10
-                        bg-white/[0.04]
-                        p-5
-                        flex items-center gap-4
-                      "
-                    >
-
-                      <div
-                        className="
-                          w-12 h-12
-                          rounded-2xl
-                          bg-blue-500/20
-                          flex items-center justify-center
-                        "
-                      >
-
-                        <ShieldCheck
-                          size={22}
-                          className="text-blue-400"
-                        />
-
-                      </div>
-
-                      <div>
-
-                        <h4 className="font-semibold">
-                          Secure Checkout
-                        </h4>
-
-                        <p className="text-sm text-gray-500">
-                          Encrypted premium payment system
-                        </p>
-
-                      </div>
-
-                    </div>
-
-                    {/* CHECKOUT BUTTON */}
-                    <button
-                      onClick={() =>
-                        setShowPopup(true)
-                      }
-                      className="
-                        mt-10
-                        w-full
-                        flex items-center justify-center gap-3
-                        px-8 py-5
-                        rounded-full
-                        bg-blue-600
-                        hover:bg-blue-500
-                        transition
-                        text-white
-                        font-semibold
-                      "
-                    >
-
-                      Proceed To Checkout
-
-                      <ArrowRight size={20} />
-
-                    </button>
-
                   </div>
-
-                </div>
-
+                ))}
               </div>
 
+              <div>
+                <div className="sticky top-28 border border-neutral-200 bg-neutral-50 p-6 lg:p-8">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-11 w-11 items-center justify-center border border-neutral-200 bg-white">
+                      <ShoppingBag size={20} className="text-neutral-950" />
+                    </div>
+                    <div>
+                      <p className="text-sm text-neutral-500">Order summary</p>
+                      <h2 className="font-display text-xl font-bold text-neutral-950">
+                        Checkout
+                      </h2>
+                    </div>
+                  </div>
+
+                  <div className="mt-8 space-y-4 border-b border-neutral-200 pb-6">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-neutral-600">Subtotal</span>
+                      <span className="font-semibold text-neutral-950">
+                        ₹{subtotal.toLocaleString("en-IN")}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-neutral-600">Shipping</span>
+                      <span className="font-semibold text-neutral-950">
+                        ₹{shipping.toLocaleString("en-IN")}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="mt-6 flex items-center justify-between">
+                    <span className="font-display text-lg font-semibold text-neutral-950">
+                      Total
+                    </span>
+                    <span className="font-display text-2xl font-bold text-neutral-950">
+                      ₹{total.toLocaleString("en-IN")}
+                    </span>
+                  </div>
+
+                  <div className="mt-6 flex items-start gap-3 border border-neutral-200 bg-white p-4">
+                    <ShieldCheck size={18} className="mt-0.5 shrink-0 text-neutral-950" />
+                    <div>
+                      <p className="text-sm font-semibold text-neutral-950">
+                        Secure checkout
+                      </p>
+                      <p className="mt-1 text-xs text-neutral-500">
+                        Encrypted payment processing
+                      </p>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowPopup(true)}
+                    className="mt-6 flex w-full items-center justify-center gap-2 bg-neutral-950 px-6 py-4 text-sm font-semibold text-white transition hover:bg-neutral-800"
+                  >
+                    Proceed to checkout
+                    <ArrowRight size={16} />
+                  </button>
+                </div>
+              </div>
             </div>
-
           )}
-
         </div>
-
       </section>
 
-      {/* POPUP */}
       {showPopup && (
-
-        <div
-          className="
-            fixed inset-0 z-[100]
-            bg-black/60
-            backdrop-blur-sm
-            flex items-center justify-center
-            p-6
-          "
-        >
-
-          <div
-            className="
-              relative
-              w-full
-              max-w-md
-              rounded-[40px]
-              border border-white/10
-              bg-[#0B1020]
-              p-10
-              text-center
-            "
-          >
-
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-6">
+          <div className="relative w-full max-w-md border border-neutral-200 bg-white p-8 text-center">
             <button
-              onClick={() =>
-                setShowPopup(false)
-              }
-              className="
-                absolute top-5 right-5
-                w-10 h-10
-                rounded-full
-                bg-white/5
-                flex items-center justify-center
-              "
+              type="button"
+              onClick={() => setShowPopup(false)}
+              className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center border border-neutral-200 text-neutral-950 transition hover:bg-neutral-100"
+              aria-label="Close"
             >
-
-              <X size={18} />
-
+              <X size={16} />
             </button>
 
-            <div
-              className="
-                w-20 h-20
-                rounded-full
-                bg-blue-500/20
-                flex items-center justify-center
-                mx-auto
-              "
-            >
-
-              <Sparkles
-                size={34}
-                className="text-blue-400"
-              />
-
+            <div className="mx-auto flex h-14 w-14 items-center justify-center border border-neutral-200 bg-neutral-50">
+              <ShoppingBag size={24} className="text-neutral-950" />
             </div>
 
-            <h2 className="mt-8 text-4xl font-bold">
-              Coming Soon
+            <h2 className="font-display mt-6 text-3xl font-bold tracking-tight text-neutral-950">
+              Coming soon
             </h2>
-
-            <p className="mt-5 text-gray-400 leading-relaxed">
-              This checkout feature is currently
-              unavailable and will be available shortly.
+            <p className="mt-4 text-base leading-relaxed text-neutral-600">
+              Checkout is not available yet. Your cart is saved locally for when we launch payments.
             </p>
-
             <button
-              onClick={() =>
-                setShowPopup(false)
-              }
-              className="
-                mt-8
-                px-8 py-4
-                rounded-full
-                bg-blue-600
-                hover:bg-blue-500
-                transition
-                font-semibold
-              "
+              type="button"
+              onClick={() => setShowPopup(false)}
+              className="mt-8 bg-neutral-950 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-neutral-800"
             >
               Close
             </button>
-
           </div>
-
         </div>
-
       )}
 
-      {/* FOOTER */}
       <Footer />
-
     </main>
   );
 }

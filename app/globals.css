@@ -5,38 +5,31 @@ html {
 }
 
 :root {
-  --background: #050816;
-  --foreground: #ffffff;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --muted: #525252;
+  --border: #e5e5e5;
+  --surface: #f4f4f5;
+  --surface-dark: #0a0a0a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
-  background: radial-gradient(
-    circle at top,
-    #111827 0%,
-    #050816 40%
-  );
+  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
   overflow-x: hidden;
 }
 
-/* Glow Effects */
-.glow {
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  background: #2563eb;
-  opacity: 0.2;
-  filter: blur(120px);
-  border-radius: 9999px;
-}
-
-.glow-purple {
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  background: #7c3aed;
-  opacity: 0.2;
-  filter: blur(120px);
-  border-radius: 9999px;
+.font-display {
+  font-family: var(--font-display);
 }
